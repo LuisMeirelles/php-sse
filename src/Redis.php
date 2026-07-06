@@ -3,6 +3,7 @@
 namespace App;
 
 use Generator;
+use RuntimeException;
 
 readonly class Redis
 {
@@ -14,7 +15,7 @@ readonly class Redis
         $socket = fsockopen($hostname, $port, $errno, $errstr, 5);
 
         if (!$socket) {
-            die("Error: $errstr ($errno)\n");
+            throw new RuntimeException("Error: $errstr ($errno)");
         }
 
         $this->socket = $socket;
@@ -32,7 +33,7 @@ readonly class Redis
             $line = fgets($this->socket);
 
             if ($line === false) {
-                die("Error reading from Redis socket\n");
+                throw new RuntimeException('Error reading from Redis socket');
             }
 
             if (trim($line) !== '') {

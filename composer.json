@@ -1,0 +1,19 @@
+{
+    "name": "meirelles/php-sse",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Luis Meirelles"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+      "php": ">=8.5"
+    }
+}

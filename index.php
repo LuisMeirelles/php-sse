@@ -1,18 +1,20 @@
 <?php
 
+require_once './vendor/autoload.php';
 require_once './include/headers.php';
-require_once './include/redis.php';
+
+use App\Redis;
 
 $HOSTNAME = getenv('REDIS_HOST');
 $PORT = getenv('REDIS_PORT');
 
-$redisSocket = connectToRedis($HOSTNAME, $PORT);
+$redis = new Redis($HOSTNAME, $PORT);
 
-sendSubscribeCommandToRedis($redisSocket, 'my-channel');
+$redis->subscribe('my-channel');
 
 ob_start();
 
-foreach (listenToRedisTopic($redisSocket) as $message) {
+foreach ($redis->messages() as $message) {
     echo "data: $message\n\n";
 
     ob_flush();

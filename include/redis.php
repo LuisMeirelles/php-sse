@@ -23,7 +23,7 @@ function sendSubscribeCommandToRedis($redisSocket, string $topic): void
 /**
  * @param resource $redisSocket
  */
-function listenToRedisTopic($redisSocket): void
+function listenToRedisTopic($redisSocket): Generator
 {
     while (!feof($redisSocket)) {
         $line = fgets($redisSocket);
@@ -39,10 +39,7 @@ function listenToRedisTopic($redisSocket): void
                 continue;
             }
 
-            echo "data: $message\n\n";
-
-            ob_flush();
-            flush();
+            yield $message;
         }
     }
 }

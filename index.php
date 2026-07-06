@@ -12,4 +12,9 @@ sendSubscribeCommandToRedis($redisSocket, 'my-channel');
 
 ob_start();
 
-listenToRedisTopic($redisSocket);
+foreach (listenToRedisTopic($redisSocket) as $message) {
+    echo "data: $message\n\n";
+
+    ob_flush();
+    flush();
+}
